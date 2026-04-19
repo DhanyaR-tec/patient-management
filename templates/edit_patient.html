@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Edit Patient{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Patient</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" name="name" class="form-control" value="{{ patient.name }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Age</label>
+            <input type="number" name="age" class="form-control" value="{{ patient.age }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Gender</label>
+            <input type="text" name="gender" class="form-control" value="{{ patient.gender }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Symptoms</label>
+            <textarea name="symptoms" class="form-control">{{ patient.symptoms }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">History</label>
+            <textarea name="history" class="form-control">{{ patient.history }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Hereditary</label>
+            <textarea name="hereditary" class="form-control">{{ patient.hereditary }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Update</button>
+        <a href="{{ url_for('patients_list') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

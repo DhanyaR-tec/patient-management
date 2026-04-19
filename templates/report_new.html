@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}New Report{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Create New Report</h2>
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Patient</label>
+            <select name="patient_id" class="form-control" required>
+                {% for patient in patients %}
+                <option value="{{ patient.id }}">{{ patient.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Risk Level</label>
+            <input type="text" name="risk_level" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Prediction</label>
+            <textarea name="prediction" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="{{ url_for('reports_list') }}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

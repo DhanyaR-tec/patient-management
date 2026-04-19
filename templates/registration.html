@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Register Patient{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Register Patient</h2>
+    <form method="POST" action="{{ url_for('register_patient') }}">
+        <div class="mb-3">
+            <label for="name" class="form-label">Patient Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+        </div>
+        <div class="mb-3">
+            <label for="age" class="form-label">Age</label>
+            <input type="number" class="form-control" id="age" name="age" required>
+        </div>
+        <div class="mb-3">
+            <label for="gender" class="form-label">Gender</label>
+            <select class="form-select" id="gender" name="gender">
+                <option value="">-- Select Gender --</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="symptoms" class="form-label">Symptoms</label>
+            <textarea class="form-control" id="symptoms" name="symptoms"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="history" class="form-label">Medical History</label>
+            <textarea class="form-control" id="history" name="history"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="hereditary" class="form-label">Hereditary Conditions</label>
+            <textarea class="form-control" id="hereditary" name="hereditary"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+</div>
+{% endblock %}

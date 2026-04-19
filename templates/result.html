@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container p-3">
+  <h3>Prediction Result</h3>
+
+  <table class="table table-bordered w-75">
+    <tr><th>Patient</th><td>{{ patient['name'] }} (ID: {{ patient['id'] }})</td></tr>
+    <tr><th>Age</th><td>{{ payload.age }}</td></tr>
+    <tr><th>Pregnancies</th><td>{{ payload.pregnancies }}</td></tr>
+    <tr><th>Glucose</th><td>{{ payload.glucose }}</td></tr>
+    <tr><th>Blood Pressure</th><td>{{ payload.blood_pressure }}</td></tr>
+    <tr><th>Skin Thickness</th><td>{{ payload.skin_thickness }}</td></tr>
+    <tr><th>Insulin</th><td>{{ payload.insulin }}</td></tr>
+    <tr><th>BMI</th><td>{{ payload.bmi }}</td></tr>
+    <tr><th>DPF</th><td>{{ payload.dpf }}</td></tr>
+    <tr><th>Prediction</th><td><strong>{{ prediction }}</strong></td></tr>
+    <tr><th>Saved At</th><td>{{ "" }}</td></tr>
+  </table>
+
+  <a href="{{ url_for('view_patient', patient_id=patient['id']) }}" class="btn btn-primary">Back to Patient</a>
+  <a href="{{ url_for('patients_list') }}" class="btn btn-secondary">All Patients</a>
+  <a href="{{ url_for('dashboard') }}" class="btn btn-light">Open Dashboard</a>
+</div>
+{% endblock %}

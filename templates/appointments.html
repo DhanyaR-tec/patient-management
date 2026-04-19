@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Appointments</h2>
+    <a href="{{ url_for('appointment_new') }}" class="btn btn-primary mb-3">+ New Appointment</a>
+
+    {% if appointments %}
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Doctor</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.id }}</td>
+                <td>{{ a.patient_name }}</td>
+                <td>{{ a.appointment_date }}</td>
+                <td>{{ a.doctor_name }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>No appointments scheduled yet. <a href="{{ url_for('appointment_new') }}">Schedule one here</a>.</p>
+    {% endif %}
+</div>
+{% endblock %}

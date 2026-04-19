@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Report</h2>
+<form method="POST">
+  <label>Patient:</label>
+  <select name="patient_id">
+    {% for p in patients %}
+    <option value="{{ p.id }}" {% if p.id == report.patient_id %}selected{% endif %}>
+      {{ p.name }}
+    </option>
+    {% endfor %}
+  </select><br><br>
+
+  <label>Risk Level:</label>
+  <input type="text" name="risk_level" value="{{ report.risk_level }}" required><br><br>
+
+  <label>Prediction:</label>
+  <textarea name="prediction" required>{{ report.prediction }}</textarea><br><br>
+
+  <button type="submit">Update</button>
+</form>
+{% endblock %}

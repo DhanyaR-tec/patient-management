@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container p-3">
+  <h3>Predict Diabetes for: {{ patient['name'] }} (Age: {{ patient['age'] }})</h3>
+
+  <form action="{{ url_for('predict_diabetes') }}" method="post" class="row g-3 mt-2">
+    <input type="hidden" name="patient_id" value="{{ patient['id'] }}">
+    <input type="hidden" name="name" value="{{ patient['name'] }}">
+
+    <div class="col-md-3">
+      <label class="form-label">Pregnancies</label>
+      <input class="form-control" name="pregnancies" type="number" value="0" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Glucose</label>
+      <input class="form-control" name="glucose" type="number" step="any" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Blood Pressure</label>
+      <input class="form-control" name="blood_pressure" type="number" step="any" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Skin Thickness</label>
+      <input class="form-control" name="skin_thickness" type="number" step="any" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Insulin</label>
+      <input class="form-control" name="insulin" type="number" step="any" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">BMI</label>
+      <input class="form-control" name="bmi" type="number" step="any" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Diabetes Pedigree Function</label>
+      <input class="form-control" name="diabetes_pedigree_function" type="number" step="any" required>
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label">Age</label>
+      <input class="form-control" name="age" type="number" value="{{ patient['age'] }}" required>
+    </div>
+
+    <div class="col-12 mt-3">
+      <button class="btn btn-warning" type="submit">Predict</button>
+      <a href="{{ url_for('view_patient', patient_id=patient['id']) }}" class="btn btn-secondary">Back</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
